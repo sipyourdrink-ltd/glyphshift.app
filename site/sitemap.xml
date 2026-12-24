@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://glyphshift.app/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glyphshift.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://glyphshift.app/en/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://glyphshift.app/he/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glyphshift.app/" />
+  </url>
+  <url>
+    <loc>https://glyphshift.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glyphshift.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://glyphshift.app/en/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://glyphshift.app/he/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glyphshift.app/" />
+  </url>
+  <url>
+    <loc>https://glyphshift.app/he/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glyphshift.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://glyphshift.app/en/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://glyphshift.app/he/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glyphshift.app/" />
+  </url>
+  <url>
+    <loc>https://glyphshift.app/zh-hans/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glyphshift.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://glyphshift.app/en/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://glyphshift.app/he/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glyphshift.app/" />
+  </url>
+  <url>
+    <loc>https://glyphshift.app/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glyphshift.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://glyphshift.app/en/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://glyphshift.app/he/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glyphshift.app/" />
+  </url>
+</urlset>

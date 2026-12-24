@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": "sipyourdrink-ltd/seo",
+  "ref": "a1230db1863afed2972cab863f297ddc223b2e9f",
+  "site": "glyphshift.app",
+  "files": {
+    "site/_headers": "8da97fa26dda2b9779f2be40a2433ed2131f1db733ef3d842be8a3512c5fb8a4",
+    "site/ai.txt": "a7d62c254bfda105831887070134d5597a1329e8842d7fce11cd1849e3ebc4a4",
+    "site/index.html": "3039b5ac38d63818c9ae2c00d82a53f94e304da2b68fb4858fd1611cb6951c45",
+    "site/llms.txt": "01e35cbebcd88cf5cca35f19d1211fa6c2dc5074ea94838425f55605bd9165e0",
+    "site/robots.txt": "5bb5af5575f777f82b734c766e56f9ef03f7f6280597100c4676e92668b34e81",
+    "site/shared-seo.json": "11a7f11cc90fbfe4a998d0d2f061369f2d55317c3c161d6343d526c0d927a1c3",
+    "site/sitemap.xml": "e3db5853d88bcf9c3d1bc796a911b1ed5f7d5783a69a9176a0c885d544fd53aa"
+  }
+}

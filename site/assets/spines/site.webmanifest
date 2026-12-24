@@ -1,0 +1,11 @@
+{
+  "name": "GlyphShift",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/assets/spines/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

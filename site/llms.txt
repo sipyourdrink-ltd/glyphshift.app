@@ -1,0 +1,23 @@
+# GlyphShift
+
+> Fixes words typed in the wrong keyboard layout on macOS across Russian, English, and Hebrew.
+
+GlyphShift is a planned macOS utility for Russian, English, and Hebrew keyboard-layout correction. The public website currently offers a launch waitlist. Its documented design keeps typed-text processing on the Mac; update checks, once added, will use the network. The website uses no analytics trackers.
+
+## Key Capabilities & Surfaces
+
+- Launch waitlist is available; the signed installer is marked as planned on the public website
+- The documented correction design processes typed text locally for Russian, English, and Hebrew
+- The public website serves local fonts and uses no advertising or analytics trackers
+
+## Canonical Links
+
+- [GlyphShift Home](https://glyphshift.app/)
+- [Privacy Policy](https://glyphshift.app/privacy)
+- [Terms of Use](https://glyphshift.app/terms)
+
+## Operator & Provenance
+
+- Operator: Alex Chernysh (https://alexchernysh.com)
+- Studio: Sip Your Drink (https://sipyourdrink.ltd) — Sip Your Drink is an unincorporated studio name used by Alex Chernysh, not a separate company.
+- Contact: hello@glyphshift.app

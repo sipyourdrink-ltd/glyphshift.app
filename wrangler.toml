@@ -1,0 +1,12 @@
+name = "glyphshift"
+pages_build_output_dir = "site"
+compatibility_date = "2026-10-01"
+
+[[kv_namespaces]]
+binding = "WAITLIST"
+id = "0ad3c94891a7449abd47ec488098bf06"
+
+# Plain (non-secret) function env; CONFIRM_SECRET and RESEND_API_KEY are Pages secrets.
+[vars]
+MAIL_FROM = "GlyphShift <glyphshift@alexchernysh.com>"
+SITE_URL = "https://glyphshift.app"

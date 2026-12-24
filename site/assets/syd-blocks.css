@@ -1,0 +1,44 @@
+/* Auto-generated from sipyourdrink-ltd/design (v1/blocks/*). */
+.syd-colophon,
+.syd-patefona-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-family: var(--syd-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--syd-size-caption, 12px);
+  line-height: var(--syd-leading-mono, 1.45);
+  color: var(--syd-muted, #5E646B);
+}
+
+.syd-colophon a,
+.syd-patefona-strip a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.syd-patefona-play,
+.syd-patefona-mounts button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.syd-patefona-mounts button[aria-pressed="true"] {
+  color: var(--syd-ink, #1F242B);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.syd-colophon a:focus-visible,
+.syd-patefona-strip a:focus-visible,
+.syd-patefona-play:focus-visible,
+.syd-patefona-mounts button:focus-visible {
+  outline: var(--syd-focus-width, 2px) solid var(--syd-focus, #1F242B);
+  outline-offset: 2px;
+  border-radius: var(--syd-radius-badge, 3px);
+}

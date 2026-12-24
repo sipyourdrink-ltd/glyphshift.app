@@ -1,0 +1,21 @@
+{
+  "source": "sipyourdrink-ltd/seo",
+  "ref": "a1230db1863afed2972cab863f297ddc223b2e9f",
+  "site": "glyphshift.app",
+  "origin": "https://glyphshift.app",
+  "title": "GlyphShift — исправляет раскладку, пока вы печатаете",
+  "description": "GlyphShift для macOS: набрали слово в неправильной раскладке — оно перенабирается в нужной. Русский, английский, иврит. Работает на вашем Mac.",
+  "routes": [
+    {
+      "path": "/",
+      "priority": "1.0",
+      "changefreq": "weekly"
+    }
+  ],
+  "ogImage": {
+    "url": "https://glyphshift.app/assets/og.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "GlyphShift — Launch waitlist for a planned macOS keyboard-layout correction utility"
+  }
+}

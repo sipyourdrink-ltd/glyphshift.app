@@ -1,0 +1,10 @@
+# Canonical AI & Crawler Policy for glyphshift.app
+Site: glyphshift.app
+Origin: https://glyphshift.app
+Entity-ID: https://glyphshift.app/#software
+AI-Policy: allow-all
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Canonical-Sitemap: https://glyphshift.app/sitemap.xml
+LLMs-Guide: https://glyphshift.app/llms.txt
+Operator: Alex Chernysh (Sip Your Drink — unincorporated studio, Haifa, Israel)
+Contact: hello@glyphshift.app

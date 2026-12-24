@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "source": "sipyourdrink-ltd/design",
+  "ref": "16303ed20585babcbc24c0400d919c17b099077b",
+  "hygienePaths": [
+    "site",
+    "functions",
+    "design.lock.json"
+  ],
+  "excludePaths": [
+    "tests",
+    "__tests__"
+  ],
+  "files": {
+    "tools/sync_design.py": {
+      "upstream": "scripts/sync_design.py",
+      "sha256": "baf84fb5696545ea1a9ff245a633190d6cc60cf824794b5be98f288c1f3e00c6"
+    },
+    "site/assets/syd-tokens.css": {
+      "upstream": "v1/tokens/syd-tokens.css",
+      "sha256": "61eb0756791906d1f5a45644bce03d3b7d4f3216dbf303bfcd10498b1b4f96b4"
+    },
+    "site/assets/syd-blocks.css": {
+      "upstream": "v1/targets/css/syd-blocks.css",
+      "sha256": "ded0d6cae7c0dc08bdaef444810a0378fc39c4c2360b54e730e6c27c4f1d220b"
+    },
+    "site/assets/syd-icons.js": {
+      "upstream": "v1/icons/syd-icons.js",
+      "sha256": "41195bd231826357febe92d87ab42144eed5fb2ab81b4a3014bf89d6bc0cc006"
+    },
+    "site/assets/syd-blocks.js": {
+      "upstream": "v1/targets/js/syd-blocks.js",
+      "sha256": "7502617233e31f026cc5fb9f541219ce98f8564528ac1eb878228f35deb8470d"
+    },
+    "site/assets/spines/tokens.css": {
+      "upstream": "v1/tokens/syd-tokens.css",
+      "sha256": "61eb0756791906d1f5a45644bce03d3b7d4f3216dbf303bfcd10498b1b4f96b4"
+    }
+  }
+}

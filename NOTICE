@@ -1,0 +1,19 @@
+GlyphShift website (glyphshift.app)
+Copyright 2024-2026 Alex Chernysh
+
+The source code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE), except for the material listed below.
+
+Fonts in site/assets/spines keep their own licences. See the LICENSE-*.txt
+files in that directory.
+
+Icons in site/assets/syd-icons.js, and the icons inlined from it, come from
+Phosphor Icons, which is published under the MIT License. See
+site/assets/LICENSE-phosphor.txt.
+
+Not licensed under the Apache License:
+- the GlyphShift name, logo and icon
+- the shared design files: site/assets/syd-* and the graphics and design
+  tokens in site/assets/spines
+- the website text, the product screenshots and social preview image, and the
+  404 artwork

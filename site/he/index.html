@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-product="glyphshift">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/spines/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/spines/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/spines/favicon-180.png">
+<link rel="stylesheet" href="/assets/spines/tokens.css">
+<link rel="stylesheet" href="/assets/spines/fonts.css">
+<link rel="manifest" href="/assets/spines/site.webmanifest">
+<style>
+:root {
+  --bg: var(--syd-page);
+  --surface: var(--syd-surface);
+  --ink: var(--syd-ink);
+  --ink-2: var(--syd-muted);
+  --line: var(--syd-rule);
+  --line-2: var(--syd-edge);
+  --accent: var(--syd-accent-text);
+  --accent-ink: var(--syd-on-accent);
+  --ok: #1f7a4d;
+  --bad: #b3261e;
+  --focus: var(--syd-focus);
+  --r-1: var(--syd-radius-control);
+  --r-2: var(--syd-radius-badge);
+  --t-fast: var(--syd-duration-fast);
+  --sans: var(--syd-font-sans);
+  --mono: var(--syd-font-mono);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ok: #6fcf97; --bad: #ff8a80; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: var(--syd-size-body)/var(--syd-leading-text) var(--sans);
+}
+a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+:lang(he) { --sans: var(--syd-font-hebrew); }
+h1:lang(he), h2:lang(he) { font-family: var(--syd-font-hebrew); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--r-1); }
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
+.text { max-width: 62ch; }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-block-end: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; min-height: 72px; }
+.mark { font-weight: 700; letter-spacing: -.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.mark img { display: block; }
+.mark sup { font-size: var(--syd-size-caption); font-weight: 500; color: var(--ink-2); margin-inline-start: 2px; }
+.langs { display: flex; flex-wrap: wrap; gap: 4px; }
+.langs a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.langs a {
+  font: inherit; font-size: 14px; color: var(--ink-2); background: transparent; border: 1px solid transparent;
+  border-radius: var(--r-1); padding: 6px 10px; cursor: pointer; transition: color var(--t-fast), background var(--t-fast);
+}
+.langs a:hover { color: var(--ink); background: var(--surface); }
+.langs a[aria-current="page"] { color: var(--ink); border-color: var(--line-2); background: var(--surface); }
+
+/* hero */
+.hero { padding-block: 56px 48px; }
+.hero .wrap { display: grid; gap: var(--syd-space-5); align-items: start; }
+.hero-panel { width: 160px; height: 160px; }
+.hero-rule { display: block; width: 100%; max-width: 640px; height: auto; margin-block: var(--syd-space-5); }
+.hero-copy, .hero-actions > * { min-width: 0; }
+.hero-actions { display: grid; gap: var(--syd-space-6); }
+@media (min-width: 720px) {
+  .hero .wrap { grid-template-columns: 240px minmax(0, 1fr); gap: var(--syd-space-7); }
+  .hero-panel { width: 240px; height: 240px; }
+}
+@media (min-width: 1080px) {
+  .hero-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .hero h1, h2 { font-size: var(--syd-size-header-line); }
+}
+.eyebrow { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--syd-accent); }
+h1 { margin: 0 0 16px; font: 600 var(--syd-size-title)/var(--syd-leading-title) var(--syd-font-serif); text-wrap: balance; max-width: 22ch; }
+.lead { margin: 0 0 28px; font-size: var(--syd-size-proof-long); color: var(--ink-2); max-width: 52ch; }
+.lead b { color: var(--ink); font-weight: 600; }
+
+/* form */
+form { margin: 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+label[for="email"] { display: block; margin-bottom: var(--syd-space-2); font-size: var(--syd-size-small); font-weight: 600; }
+input[type="email"] {
+  flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-2); border-radius: var(--r-1); padding: 12px 14px; transition: border-color var(--t-fast);
+}
+#email { scroll-margin-block-start: 10em; }
+input[type="email"]::placeholder { color: var(--ink-2); }
+input[type="email"]:hover { border-color: var(--ink-2); }
+input[aria-invalid="true"] { border-color: var(--bad); }
+.btn {
+  font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--syd-accent); border: 1px solid transparent;
+  border-radius: var(--r-1); padding: 12px 18px; cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background-color var(--t-fast) var(--syd-ease);
+}
+.btn:hover, .btn:active { background: var(--syd-accent-tone); }
+.btn[aria-busy="true"] { cursor: progress; }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+.consent { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); max-width: 52ch; }
+.consent a { white-space: nowrap; }
+.status { margin: 10px 0 0; font-size: 14px; min-height: 1.5em; }
+.status[data-kind="error"] { color: var(--bad); }
+.status[data-kind="ok"] { color: var(--ok); }
+.count { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.banner { margin: 0 0 20px; padding: 12px 14px; border: 1px solid var(--line-2); border-inline-start: 3px solid var(--ok); border-radius: var(--r-1); background: var(--surface); font-size: 14px; }
+
+/* demo (signature move) */
+.demo { margin: 0; }
+.field {
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-2);
+  padding: 18px 20px; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.field .meta { display: flex; justify-content: space-between; gap: 12px; font-size: var(--syd-size-caption); color: var(--ink-2); }
+.field .kbd { font-family: var(--mono); font-size: var(--syd-size-caption); border: 1px solid var(--line-2); border-radius: var(--r-1); padding: 1px 6px; color: var(--ink); }
+.line { font-family: var(--mono); font-size: var(--syd-size-proof); line-height: 1.3; min-height: 1.3em; word-break: break-all; }
+.line.fixed { color: var(--accent); }
+.caret { display: inline-block; width: 2px; height: 1em; background: var(--ink); vertical-align: -.15em; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
+.line.fixed .caret { background: var(--accent); }
+@keyframes blink { 50% { opacity: 0; } }
+.pairs { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.pairs li { display: flex; gap: 10px; align-items: baseline; }
+.pairs code { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+.pairs .to { color: var(--ink-2); }
+[dir="rtl"] .pairs .to svg { transform: scaleX(-1); }
+.pairs .ok { color: var(--accent); }
+.demo figcaption { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* bands */
+.band { padding-block: 48px; border-block-start: 1px solid var(--line); }
+.band.alt { background: var(--bg); }
+h2 { margin: 0 0 20px; font: 600 var(--syd-size-header-line)/1.2 var(--syd-font-serif); text-wrap: balance; }
+.split { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; overflow-wrap: anywhere; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+.steps li::before { content: counter(s); font-family: var(--mono); font-size: 14px; color: var(--accent-ink); background: var(--syd-accent); width: 32px; height: 32px; border-radius: var(--r-2); display: grid; place-items: center; margin-top: 2px; }
+.steps b { display: block; font-weight: 600; }
+.steps p { margin: 2px 0 0; color: var(--ink-2); }
+.shots { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .shots { grid-template-columns: 1fr 1fr; } .shot.wide { grid-column: 1 / -1; } }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: var(--r-2); background: var(--surface); }
+.shot.menu img { width: auto; max-width: 100%; }
+.shot figcaption { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.card { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-2); padding: 18px;  }
+.card b { display: block; font-weight: 600; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.tag { display: inline-block; font-size: var(--syd-size-caption); color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--r-1); padding: 1px 6px; margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: start; padding: 10px 12px; border-block-end: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 359px) { th, td { padding-inline: 4px; } }
+th { font-weight: 600; color: var(--ink); background: var(--surface); }
+td:first-child { color: var(--ink); } td { color: var(--ink-2); }
+.yes { color: var(--ok); font-weight: 600; } .no { color: var(--ink-2); }
+details { border-block-end: 1px solid var(--line); }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--ink-2); font-weight: 400; }
+details[open] summary::after { content: "−"; }
+details p { margin: 0 0 16px; color: var(--ink-2); max-width: 62ch; }
+.end .wrap { display: grid; gap: 16px; }
+.end h2 { max-width: 28ch; }
+footer { border-block-start: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer a { color: var(--ink-2); }
+footer a:hover { color: var(--ink); }
+</style>
+  <!-- SYD-SEO:START -->
+  <title>GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה</title>
+  <meta name="description" content="מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.">
+  <link rel="canonical" href="https://glyphshift.app/he/">
+  <link rel="alternate" hreflang="ru" href="https://glyphshift.app/">
+  <link rel="alternate" hreflang="en" href="https://glyphshift.app/en/">
+  <link rel="alternate" hreflang="he" href="https://glyphshift.app/he/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://glyphshift.app/zh-hans/">
+  <link rel="alternate" hreflang="hi" href="https://glyphshift.app/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://glyphshift.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GlyphShift">
+  <meta property="og:title" content="GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה">
+  <meta property="og:description" content="מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.">
+  <meta property="og:url" content="https://glyphshift.app/he/">
+  <meta property="og:image" content="https://glyphshift.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה">
+  <meta name="twitter:description" content="מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.">
+  <meta name="twitter:image" content="https://glyphshift.app/assets/og.png">
+  <meta name="twitter:image:alt" content="GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://sipyourdrink.ltd/#organization","@type":"Organization","name":"Sip Your Drink","url":"https://sipyourdrink.ltd","logo":"https://sipyourdrink.ltd/brand/sip-lockup.svg","email":"hey@sipyourdrink.ltd","founder":{"@id":"https://alexchernysh.com/#person"},"sameAs":["https://github.com/sipyourdrink-ltd","https://bernstein.run","https://regularcv.com","https://hireex.ai","https://patefona.com","https://getandantino.com","https://glyphshift.app","https://yople.org"]},{"@id":"https://alexchernysh.com/#person","@type":"Person","name":"Alex Chernysh","alternateName":["Alexander Chernysh","Sasha Chernysh","Александр Черныш","Саша Черныш","אלכס צ׳רניש"],"url":"https://alexchernysh.com","sameAs":["https://github.com/chernistry","https://www.linkedin.com/in/alexchernysh/","https://x.com/alex_chernysh","https://sipyourdrink.ltd","https://bernstein.run","https://pypi.org/user/chernistry/"]},{"@id":"https://glyphshift.app/#website","@type":"WebSite","url":"https://glyphshift.app","name":"GlyphShift","description":"מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.","inLanguage":["ru","en","he","zh-Hans","hi"],"publisher":{"@id":"https://sipyourdrink.ltd/#organization"}},{"@id":"https://glyphshift.app/#software","@type":"SoftwareApplication","name":"GlyphShift","url":"https://glyphshift.app","description":"מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.","author":{"@id":"https://alexchernysh.com/#person"},"publisher":{"@id":"https://sipyourdrink.ltd/#organization"},"applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 13+","inLanguage":["ru","en","he"],"isBasedOn":"https://github.com/chernistry/RightLayout","image":"https://glyphshift.app/assets/og.png"}]}</script>
+  <!-- SYD-SEO:END -->
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="GlyphShift"><img src="/assets/spines/favicon.svg" alt="" width="32" height="32">GlyphShift<sup>™</sup></a>
+    <div class="langs" role="group" data-key="lang-group" data-attr="aria-label" aria-label="שפה">
+      <a href="/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/he/" hreflang="he" lang="he" data-lang="he" aria-current="page">עברית</a>
+      <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a>
+      <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <img class="hero-panel" src="/assets/spines/hero-panel.svg" alt="מקש Shift, לבן על סגול" data-key="hero-alt" data-attr="alt" width="240" height="240">
+      <div class="hero-copy">
+        <p class="banner" id="banner" role="status" hidden></p>
+        <p class="eyebrow" data-key="eyebrow">בקרוב · נבנה ל-macOS 27 Golden Gate, פועל על macOS 13 ואילך</p>
+        <h1 id="h1" data-key="h1">הקלדתם מילה בפריסה הלא נכונה? היא מוקלדת מחדש בפריסה הנכונה.</h1>
+        <img class="hero-rule" src="/assets/spines/rule.svg" alt="" width="640" height="24">
+        <p class="lead" data-key="lead">מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.</p>
+        <div class="hero-actions">
+          <div>
+            <form id="waitlist-form" novalidate>
+              <label for="email" data-key="email-label">כתובת אימייל</label>
+              <div class="row">
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="consent status" placeholder="name@example.com">
+                <button type="submit" class="btn" id="submit" data-key="join">הצטרפות לרשימת ההמתנה</button>
+              </div>
+              <input type="text" id="website" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="consent" id="consent"><span data-key="consent">בהצטרפות אתם מסכימים לקבל עדכונים על ההשקה. אפשר לבטל דרך הקישור שבמייל.</span> <a href="/privacy" data-key="privacy-link">מדיניות פרטיות</a></p>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="count" id="counter" aria-live="polite" hidden></p>
+          </div>
+
+          <figure class="demo" aria-labelledby="demo-cap">
+            <div class="field" aria-hidden="true">
+              <div class="meta"><span data-key="demo-app">כל שדה טקסט</span><span><span class="kbd" id="demo-layout">EN</span></span></div>
+              <div class="line" id="demo-line"><span id="demo-text"></span><span class="caret"></span></div>
+              <div class="meta"><span id="demo-note" data-key="demo-typing">מקלידים…</span><span></span></div>
+            </div>
+            <ul class="pairs" aria-label="דוגמאות לתיקונים" data-key="pairs-label" data-attr="aria-label">
+              <li><code>ghbdtn</code><span class="to" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.12em"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><code class="ok">привет</code></li>
+              <li><code>руддщ</code><span class="to" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.12em"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><code class="ok">hello</code></li>
+              <li><code>akuo</code><span class="to" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.12em"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><code class="ok">שלום</code></li>
+            </ul>
+            <figcaption id="demo-cap" data-key="demo-cap">המילה מוקלדת מחדש כשאתם מסיימים אותה. בלי מקשי קיצור, בלי התראות.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="how-title">
+    <div class="wrap split">
+      <h2 id="how-title" data-key="how-title">איך זה עובד</h2>
+      <ol class="steps">
+        <li><div><b data-key="s1">אתם מקלידים כרגיל</b><p data-key="s1d">עם הרשאת הנגישות של macOS, האפליקציה עוקבת אחרי ההקשות כדי לדעת איזו מילה הקלדתם, ומשווה אותה לטקסט שבשדה כשהאפליקציה שבה אתם כותבים מאפשרת זאת. בלי מקלדות משלה, בלי תוספים.</p></div></li>
+        <li><div><b data-key="s2">המודל מזהה את השפה</b><p data-key="s2d">מודל CoreML בתוך האפליקציה מסתכל על האותיות ומחליט לאיזו פריסה התכוונתם. כשהוא לא בטוח, הוא לא נוגע במילה.</p></div></li>
+        <li><div><b data-key="s3">המילה מוקלדת מחדש</b><p data-key="s3d">אותה מילה מופיעה בפריסה הנכונה ופריסת המערכת מתחלפת. הקשה כפולה על מקש Option השמאלי מבטלת.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="scr-title">
+    <div class="wrap">
+      <h2 id="scr-title" data-key="scr-title">איך GlyphShift נראה</h2>
+      <p class="text" style="color: var(--ink-2); margin: 0 0 24px;" data-key="scr-lead">סמל בשורת התפריטים וחלון הגדרות אחד. צילומי מסך מגרסת פיתוח.</p>
+      <div class="shots">
+        <figure class="shot wide">
+          <img src="/assets/screens/overview.webp" srcset="/assets/screens/overview.webp 1388w, /assets/screens/overview@2x.webp 2776w" sizes="(min-width: 1080px) 1000px, 100vw" width="1388" height="792" loading="lazy" decoding="async" alt="הגדרות GlyphShift, לשונית Overview: מצב Ready, סגנון Balanced+, הרשאת נגישות ניתנה" data-key="scr-overview-alt" data-attr="alt">
+          <figcaption data-key="scr-overview">סקירה: מצב, סגנון התיקון והרשאת הנגישות במסך אחד.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/screens/general.webp" srcset="/assets/screens/general.webp 1388w, /assets/screens/general@2x.webp 2776w" sizes="(min-width: 1080px) 490px, 100vw" width="1388" height="792" loading="lazy" decoding="async" alt="לשונית General: התנהגות התיקון וצליל" data-key="scr-general-alt" data-attr="alt">
+          <figcaption data-key="scr-general">כללי: תיקון אוטומטי, סגנון Balanced+, החלפת פריסה אחרי תיקון. בטרמינלים לא נוגעים כברירת מחדל.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/screens/adaptation.webp" srcset="/assets/screens/adaptation.webp 1388w, /assets/screens/adaptation@2x.webp 2776w" sizes="(min-width: 1080px) 490px, 100vw" width="1388" height="792" loading="lazy" decoding="async" alt="לשונית Adaptation: למידה שמרנית, מונים ואיפוס" data-key="scr-adaptation-alt" data-attr="alt">
+          <figcaption data-key="scr-adaptation">הסתגלות: האפליקציה זוכרת הקשרים מסוכנים ורק נעשית זהירה יותר. המצב גלוי ומתאפס בלחיצה אחת.</figcaption>
+        </figure>
+        <figure class="shot menu">
+          <img src="/assets/screens/menu.webp" width="229" height="262" loading="lazy" decoding="async" alt="תפריט GlyphShift בשורת התפריטים של macOS" data-key="scr-menu-alt" data-attr="alt">
+          <figcaption data-key="scr-menu">התפריט בשורת התפריטים: השהיה, בקרות מהירות, תיקונים אחרונים.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="features-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="features-title" data-key="features-title">מה כולל GlyphShift</h2>
+      </div>
+      <ul class="cards">
+        <li class="card"><span class="tag" data-key="tag-planned">בפיתוח</span><b data-key="c1">התקנה בלי צעדים מיותרים</b><p data-key="c1d">גרסה חתומה ל-macOS עם תוכנית התקנה.</p></li>
+        <li class="card"><span class="tag" data-key="tag-planned">בפיתוח</span><b data-key="c2">המודל בתוך האפליקציה</b><p data-key="c2d">המודל והמילונים מגיעים עם האפליקציה. גרסאות חדשות מגיעות עם עדכוני האפליקציה.</p></li>
+        <li class="card"><span class="tag" data-key="tag-planned">בפיתוח</span><b data-key="c3">שלוש שפות</b><p data-key="c3d">עברית, אנגלית ורוסית לכל כיוון. אתם בוחרים את שפות העבודה.</p></li>
+        <li class="card"><span class="tag" data-key="tag-planned">בפיתוח</span><b data-key="c4">תמיכה במייל</b><p data-key="c4d">תשובות ממי שמתחזק את האפליקציה.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="priv-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="priv-title" data-key="priv-title">מה נשאר על ה-Mac שלכם</h2>
+        <p class="text" style="color: var(--ink-2); margin: 0;" data-key="priv-lead">האפליקציה מעבדת את הטקסט שלכם רק על ה-Mac. לפעמים היא מעתיקה טקסט מסומן או מדביקה תיקון דרך לוח העריכה, ואם לוח העריכה האוניברסלי פועל, macOS עשויה להעביר את הטקסט הזה למכשירי Apple האחרים שלכם. למטה הרשימה המלאה של מה שהאפליקציה עצמה שולחת.</p>
+      </div>
+      <table>
+        <thead><tr><th data-key="th-what">נתונים</th><th data-key="th-mac">על ה-Mac</th><th data-key="th-net">נשלח ברשת</th></tr></thead>
+        <tbody>
+          <tr><td data-key="r1">טקסט שהוקלד ותיקונים</td><td class="yes" data-key="yes">כן</td><td class="no" data-key="never">לעולם לא</td></tr>
+          <tr><td data-key="r2">מודל ומילונים</td><td class="yes" data-key="yes">כן</td><td class="no" data-key="r2n">רק כחלק מעדכון האפליקציה</td></tr>
+          <tr><td data-key="r3">הגדרות והיסטוריה</td><td class="yes" data-key="yes">כן</td><td class="no" data-key="never">לעולם לא</td></tr>
+          <tr><td data-key="r4">בדיקת עדכונים</td><td class="no" data-key="dash">—</td><td data-key="r4n">מתוכננת; תשלח את גרסת האפליקציה</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <h2 id="faq-title" data-key="faq-title">שאלות</h2>
+      <div>
+        <details><summary data-key="q1">באילו אפליקציות זה עובד?</summary><p data-key="a1">בכל מקום שבו macOS חושפת את שדה הטקסט: דפדפנים, דואר, עורכים, מסנג׳רים. יש אפליקציות שמסתירות את הטקסט שלהן. באלה שידוע שהקלדה מחדש עובדת בהן, כמו Claude ו-VS Code, המילה מוקלדת מחדש בלי לקרוא את השדה, עם סף ודאות גבוה יותר. בשאר האפליקציות האלה פועל רק מקש הקיצור.</p></details>
+        <details><summary data-key="q2">ומה אם המודל יטעה?</summary><p data-key="a2">הקשה כפולה על מקש Option השמאלי מבטלת את התיקון. כדי שהמילה לא תתוקן שוב, הוסיפו כלל במילון. מילים קצרות הן עמומות, ולכן הן מתוקנות רק בוודאות גבוהה.</p></details>
+        <details><summary data-key="q3">צריך אינטרנט?</summary><p data-key="a3">התיקונים מתבצעים על ה-Mac. חיבור לאינטרנט יידרש לעדכונים.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title" data-key="end-title">היו הראשונים לדעת כשאפשר יהיה להתקין את GlyphShift.</h2>
+      <div><a class="btn" href="#email" data-key="join">הצטרפות לרשימת ההמתנה</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-key="built">בנוי על</span> <a href="https://github.com/chernistry/RightLayout" rel="noopener">RightLayout</a><span data-key="oss">, פרויקט קוד פתוח (Apache-2.0).</span> <span data-key="fork">עם שינויים מאת</span> <a href="https://github.com/SergeyZh/RightLayout" rel="noopener">SergeyZh</a></span>
+    <span><span data-key="free">חינמי ובקוד פתוח:</span> <a href="https://github.com/sipyourdrink-ltd/glyphshift" rel="noopener">GitHub</a></span>
+    <a href="/terms" data-key="terms-link">תנאי שימוש</a>
+    <a href="/privacy" data-key="privacy-link">מדיניות פרטיות</a>
+    <a href="/404">404</a>
+    <a href="mailto:hello@glyphshift.app">hello@glyphshift.app</a>
+    <span dir="ltr">© 2026 Alex Chernysh</span>
+    <span data-key="tm">GlyphShift הוא סימן מסחרי של Alex Chernysh</span>
+  </div>
+  <div class="wrap" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--syd-rule, rgba(128,128,128,0.2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:12px">
+    <span><span data-key="credit-prefix">האתר נבנה על ידי אדם אחד</span> <a href="https://alexchernysh.com" target="_blank" rel="noopener noreferrer">alexchernysh.com</a><span data-key="credit-suffix">. נא לגלות התחשבות.</span></span>
+    <span dir="ltr" lang="en" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">
+      <audio id="patefona-audio" preload="none"></audio>
+      <button type="button" id="patefona-toggle" aria-pressed="false" style="background:none;border:1px solid currentColor;border-radius:3px;padding:2px 7px;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px">[ <svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg> Patefona · 1926 Valve ]</button>
+      <button type="button" data-patefona-mount="valve" aria-pressed="true" style="background:none;border:0;padding:0 2px;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Valve</button>/<button type="button" data-patefona-mount="clean" aria-pressed="false" style="background:none;border:0;padding:0 2px;font:inherit;color:inherit;cursor:pointer">Clean</button>
+      · <a href="https://patefona.com" target="_blank" rel="noopener noreferrer">patefona.com <svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.12em"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a> · <a href="https://patefona.com/#credits" target="_blank" rel="noopener noreferrer">AI IDs · Credits <svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.12em"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  "ru": {
+    "lang-group": "Язык",
+    "hero-alt": "Клавиша Shift, белая на фиолетовом",
+    "eyebrow": "Скоро · для macOS 27 Golden Gate, работает с macOS 13",
+    "h1": "Набрали слово не в той раскладке? Оно перенабирается в нужной.",
+    "lead": "Маленькая модель на вашем Mac смотрит на набранное и понимает, на каком языке вы хотели написать. Русский, английский, иврит — в любую сторону. Приложение не отправляет ваш текст по сети.",
+    "email-label": "Электронная почта",
+    "join": "Записаться в лист ожидания",
+    "consent": "Записываясь, вы соглашаетесь получать письма о запуске. Отписаться можно по ссылке из письма.",
+    "privacy-link": "Политика конфиденциальности",
+    "terms-link": "Условия",
+    "credit-prefix": "Сайт сделан одним человеком",
+    "credit-suffix": ". Пожалуйста, будьте снисходительны.",
+    "demo-app": "Любое поле ввода",
+    "demo-typing": "печатаете…",
+    "demo-fixed": "исправлено",
+    "pairs-label": "Примеры исправлений",
+    "demo-cap": "Слово перенабирается, когда вы заканчиваете его. Без горячих клавиш и уведомлений.",
+    "how-title": "Как это работает",
+    "scr-title": "Как выглядит GlyphShift",
+    "scr-lead": "Значок в строке меню и одно окно настроек. Снимки экрана сборки в разработке.",
+    "scr-overview": "Обзор: состояние, стиль исправлений и разрешение Accessibility — на одном экране.",
+    "scr-overview-alt": "Окно настроек GlyphShift, вкладка Overview: статус Ready, стиль Balanced+, Accessibility granted",
+    "scr-general": "Основное: автоисправление, стиль Balanced+, переключение системной раскладки после правки. Терминалы по умолчанию не трогаются.",
+    "scr-general-alt": "Вкладка General: поведение исправлений и звук",
+    "scr-adaptation": "Адаптация: приложение запоминает рискованные места и становится только осторожнее. Состояние видно и сбрасывается одной кнопкой.",
+    "scr-adaptation-alt": "Вкладка Adaptation: консервативное обучение, счётчики и сброс",
+    "scr-menu": "Меню в строке меню: пауза, быстрые настройки, последние исправления.",
+    "scr-menu-alt": "Меню GlyphShift в строке меню macOS",
+    "s1": "Вы печатаете как обычно",
+    "s1d": "С разрешением Accessibility GlyphShift следит за нажатиями клавиш, чтобы знать набранное слово, и сверяет его с текстом поля там, где приложение это позволяет. Никаких своих клавиатур и плагинов.",
+    "s2": "Модель определяет язык",
+    "s2d": "CoreML-модель внутри приложения смотрит на буквы слова и решает, какая раскладка имелась в виду. Если не уверена — не трогает.",
+    "s3": "Слово перенабирается",
+    "s3d": "То же слово появляется в нужной раскладке, раскладка системы переключается. Чтобы отменить, дважды нажмите левый Option.",
+    "tag-planned": "в разработке",
+    "c1": "Установка без лишних шагов",
+    "c1d": "Подписанная сборка для macOS с установщиком.",
+    "c2": "Модель внутри приложения",
+    "c2d": "Модель и словари идут вместе с приложением. Новые версии приходят с его обновлениями.",
+    "c3": "Три языка",
+    "c3d": "Русский, английский, иврит в любом направлении. Рабочие языки выбираете сами.",
+    "c4": "Поддержка по почте",
+    "c4d": "Отвечает тот, кто поддерживает программу.",
+    "priv-title": "Что остаётся на вашем Mac",
+    "priv-lead": "Приложение обрабатывает ваш текст только на Mac. Иногда оно копирует выделенный текст или вставляет исправление через буфер обмена, и, если включён универсальный буфер обмена, macOS может передать этот текст на другие ваши устройства Apple. Ниже полный список того, что отправляет само приложение.",
+    "th-what": "Данные",
+    "th-mac": "На Mac",
+    "th-net": "Уходит в сеть",
+    "r1": "Набранный текст и исправления",
+    "r2": "Модель и словари",
+    "r2n": "только вместе с обновлением приложения",
+    "r3": "Настройки и история",
+    "r4": "Проверка обновлений",
+    "r4n": "запланирована; передаст версию приложения",
+    "yes": "да",
+    "never": "никогда",
+    "dash": "—",
+    "faq-title": "Вопросы",
+    "q1": "В каких приложениях работает?",
+    "a1": "Везде, где macOS даёт доступ к тексту поля: браузеры, почта, редакторы, мессенджеры. Некоторые приложения скрывают свой текст. В тех, где перенабор заведомо работает, например в Claude и VS Code, слово перенабирается без чтения поля, и порог уверенности там выше. В остальных таких приложениях работает только горячая клавиша.",
+    "q2": "А если модель ошибётся?",
+    "a2": "Дважды нажмите левый Option, и исправление отменится. Если слово не нужно менять и дальше, добавьте правило в словарь. Короткие слова неоднозначны, поэтому они исправляются только при высокой уверенности.",
+    "q3": "Нужен ли интернет?",
+    "a3": "Исправления выполняются на Mac. Интернет понадобится для обновлений.",
+    "end-title": "Узнайте первыми, когда GlyphShift можно будет установить.",
+    "built": "Построено на",
+    "oss": ", открытом проекте (Apache-2.0).",
+    "fork": "Доработки:",
+    "free": "Бесплатно, код открыт:",
+    "tm": "GlyphShift — товарный знак Alex Chernysh",
+    "st-invalid": "Проверьте адрес почты.",
+    "st-sending": "Отправляем…",
+    "st-pending": "Если этого адреса ещё нет в списке, проверьте почту и нажмите ссылку подтверждения.",
+    "st-fail": "Не получилось отправить. Попробуйте ещё раз через минуту.",
+    "confirmed": "Почта подтверждена — вы в листе ожидания.",
+    "unsubscribed": "Адрес удалён. Писем больше не будет.",
+    "count": "В листе ожидания: {n}",
+    "title": "GlyphShift — исправляет раскладку, пока вы печатаете",
+    "features-title": "Что входит в GlyphShift"
+  },
+  "en": {
+    "lang-group": "Language",
+    "hero-alt": "A Shift key, white on violet",
+    "eyebrow": "Coming soon · built for macOS 27 Golden Gate, runs on macOS 13 and later",
+    "h1": "Typed a word in the wrong layout? It gets retyped in the right one.",
+    "lead": "A small model on your Mac reads what you typed and works out which language you meant. Russian, English, Hebrew, in any direction. The app does not send your text over the network.",
+    "email-label": "Email address",
+    "join": "Join the waitlist",
+    "consent": "By joining you agree to receive launch updates. You can unsubscribe with the link in the email.",
+    "privacy-link": "Privacy Policy",
+    "terms-link": "Terms",
+    "credit-prefix": "Site made by one person",
+    "credit-suffix": ". Please be kind.",
+    "demo-app": "Any text field",
+    "demo-typing": "typing…",
+    "demo-fixed": "fixed",
+    "pairs-label": "Example corrections",
+    "demo-cap": "The word is retyped as you finish it. No hotkeys, no notifications.",
+    "how-title": "How it works",
+    "scr-title": "What GlyphShift looks like",
+    "scr-lead": "A menu bar icon and one settings window. Screenshots from a development build.",
+    "scr-overview": "Overview: status, correction style and the Accessibility permission on one screen.",
+    "scr-overview-alt": "GlyphShift Settings, Overview tab: Ready status, Balanced+ style, Accessibility granted",
+    "scr-general": "General: auto-correction, the Balanced+ style, layout handoff after a fix. Terminals are left alone by default.",
+    "scr-general-alt": "General tab: correction behavior and sound",
+    "scr-adaptation": "Adaptation: the app remembers risky contexts and only gets more careful. The state is visible and resets with one button.",
+    "scr-adaptation-alt": "Adaptation tab: conservative learning, counters and reset",
+    "scr-menu": "The menu bar menu: pause, quick controls, recent corrections.",
+    "scr-menu-alt": "GlyphShift menu in the macOS menu bar",
+    "s1": "You type as usual",
+    "s1d": "With the macOS Accessibility permission, GlyphShift follows your key presses to know the word you typed, and checks it against the text field where the app allows. No custom keyboards, no plugins.",
+    "s2": "The model picks the language",
+    "s2d": "A CoreML model inside the app looks at the letters and decides which layout you meant. When unsure, it leaves the word alone.",
+    "s3": "The word is retyped",
+    "s3d": "The same word appears in the right layout and the system layout switches. Double-tap the left Option key to undo it.",
+    "tag-planned": "in progress",
+    "c1": "Installs without extra steps",
+    "c1d": "A signed macOS build with an installer.",
+    "c2": "The model is inside the app",
+    "c2d": "The model and dictionaries ship with the app. New versions arrive with app updates.",
+    "c3": "Three languages",
+    "c3d": "Russian, English and Hebrew in any direction. You choose the working languages.",
+    "c4": "Email support",
+    "c4d": "Answers from a maintainer of the app.",
+    "priv-title": "What stays on your Mac",
+    "priv-lead": "The app processes your text only on your Mac. Sometimes it copies selected text or pastes a correction through the clipboard, and with Universal Clipboard on, macOS may pass that text to your other Apple devices. Below is the complete list of what the app itself sends.",
+    "th-what": "Data",
+    "th-mac": "On the Mac",
+    "th-net": "Sent over the network",
+    "r1": "Typed text and corrections",
+    "r2": "Model and dictionaries",
+    "r2n": "only as part of an app update",
+    "r3": "Settings and history",
+    "r4": "Update check",
+    "r4n": "planned; sends the app version",
+    "yes": "yes",
+    "never": "never",
+    "dash": "—",
+    "faq-title": "Questions",
+    "q1": "Which apps does it work in?",
+    "a1": "Anywhere macOS exposes the text field: browsers, mail, editors, messengers. Some apps hide their text. In those known to accept retyping, such as Claude and VS Code, the word is retyped without reading the field, with a higher confidence threshold. In other such apps only the hotkey works.",
+    "q2": "What if the model gets it wrong?",
+    "a2": "Double-tap the left Option key to undo the correction. To keep a word from being changed again, add a dictionary rule. Short words are ambiguous, so they are changed only with high confidence.",
+    "q3": "Does it need the internet?",
+    "a3": "Corrections run on your Mac. An internet connection will be needed for updates.",
+    "end-title": "Be the first to know when GlyphShift can be installed.",
+    "built": "Built on",
+    "oss": ", an open-source project (Apache-2.0).",
+    "fork": "With changes by",
+    "free": "Free and open source:",
+    "tm": "GlyphShift is a trademark of Alex Chernysh",
+    "st-invalid": "Check the email address.",
+    "st-sending": "Sending…",
+    "st-pending": "If this address is new to the list, check your inbox and click the confirmation link.",
+    "st-fail": "Could not send. Try again in a minute.",
+    "confirmed": "Email confirmed — you are on the waitlist.",
+    "unsubscribed": "Address deleted. No more emails.",
+    "count": "{n} people on the waitlist",
+    "title": "GlyphShift — fixes the keyboard layout as you type",
+    "features-title": "What GlyphShift includes"
+  },
+  "he": {
+    "lang-group": "שפה",
+    "hero-alt": "מקש Shift, לבן על סגול",
+    "eyebrow": "בקרוב · נבנה ל-macOS 27 Golden Gate, פועל על macOS 13 ואילך",
+    "h1": "הקלדתם מילה בפריסה הלא נכונה? היא מוקלדת מחדש בפריסה הנכונה.",
+    "lead": "מודל קטן על ה-Mac שלכם קורא את מה שהקלדתם ומבין באיזו שפה התכוונתם לכתוב. עברית, אנגלית ורוסית, לכל כיוון. האפליקציה לא שולחת את הטקסט שלכם ברשת.",
+    "email-label": "כתובת אימייל",
+    "join": "הצטרפות לרשימת ההמתנה",
+    "consent": "בהצטרפות אתם מסכימים לקבל עדכונים על ההשקה. אפשר לבטל דרך הקישור שבמייל.",
+    "privacy-link": "מדיניות פרטיות",
+    "terms-link": "תנאי שימוש",
+    "credit-prefix": "האתר נבנה על ידי אדם אחד",
+    "credit-suffix": ". נא לגלות התחשבות.",
+    "demo-app": "כל שדה טקסט",
+    "demo-typing": "מקלידים…",
+    "demo-fixed": "תוקן",
+    "pairs-label": "דוגמאות לתיקונים",
+    "demo-cap": "המילה מוקלדת מחדש כשאתם מסיימים אותה. בלי מקשי קיצור, בלי התראות.",
+    "how-title": "איך זה עובד",
+    "scr-title": "איך GlyphShift נראה",
+    "scr-lead": "סמל בשורת התפריטים וחלון הגדרות אחד. צילומי מסך מגרסת פיתוח.",
+    "scr-overview": "סקירה: מצב, סגנון התיקון והרשאת הנגישות במסך אחד.",
+    "scr-overview-alt": "הגדרות GlyphShift, לשונית Overview: מצב Ready, סגנון Balanced+, הרשאת נגישות ניתנה",
+    "scr-general": "כללי: תיקון אוטומטי, סגנון Balanced+, החלפת פריסה אחרי תיקון. בטרמינלים לא נוגעים כברירת מחדל.",
+    "scr-general-alt": "לשונית General: התנהגות התיקון וצליל",
+    "scr-adaptation": "הסתגלות: האפליקציה זוכרת הקשרים מסוכנים ורק נעשית זהירה יותר. המצב גלוי ומתאפס בלחיצה אחת.",
+    "scr-adaptation-alt": "לשונית Adaptation: למידה שמרנית, מונים ואיפוס",
+    "scr-menu": "התפריט בשורת התפריטים: השהיה, בקרות מהירות, תיקונים אחרונים.",
+    "scr-menu-alt": "תפריט GlyphShift בשורת התפריטים של macOS",
+    "s1": "אתם מקלידים כרגיל",
+    "s1d": "עם הרשאת הנגישות של macOS, האפליקציה עוקבת אחרי ההקשות כדי לדעת איזו מילה הקלדתם, ומשווה אותה לטקסט שבשדה כשהאפליקציה שבה אתם כותבים מאפשרת זאת. בלי מקלדות משלה, בלי תוספים.",
+    "s2": "המודל מזהה את השפה",
+    "s2d": "מודל CoreML בתוך האפליקציה מסתכל על האותיות ומחליט לאיזו פריסה התכוונתם. כשהוא לא בטוח, הוא לא נוגע במילה.",
+    "s3": "המילה מוקלדת מחדש",
+    "s3d": "אותה מילה מופיעה בפריסה הנכונה ופריסת המערכת מתחלפת. הקשה כפולה על מקש Option השמאלי מבטלת.",
+    "tag-planned": "בפיתוח",
+    "c1": "התקנה בלי צעדים מיותרים",
+    "c1d": "גרסה חתומה ל-macOS עם תוכנית התקנה.",
+    "c2": "המודל בתוך האפליקציה",
+    "c2d": "המודל והמילונים מגיעים עם האפליקציה. גרסאות חדשות מגיעות עם עדכוני האפליקציה.",
+    "c3": "שלוש שפות",
+    "c3d": "עברית, אנגלית ורוסית לכל כיוון. אתם בוחרים את שפות העבודה.",
+    "c4": "תמיכה במייל",
+    "c4d": "תשובות ממי שמתחזק את האפליקציה.",
+    "priv-title": "מה נשאר על ה-Mac שלכם",
+    "priv-lead": "האפליקציה מעבדת את הטקסט שלכם רק על ה-Mac. לפעמים היא מעתיקה טקסט מסומן או מדביקה תיקון דרך לוח העריכה, ואם לוח העריכה האוניברסלי פועל, macOS עשויה להעביר את הטקסט הזה למכשירי Apple האחרים שלכם. למטה הרשימה המלאה של מה שהאפליקציה עצמה שולחת.",
+    "th-what": "נתונים",
+    "th-mac": "על ה-Mac",
+    "th-net": "נשלח ברשת",
+    "r1": "טקסט שהוקלד ותיקונים",
+    "r2": "מודל ומילונים",
+    "r2n": "רק כחלק מעדכון האפליקציה",
+    "r3": "הגדרות והיסטוריה",
+    "r4": "בדיקת עדכונים",
+    "r4n": "מתוכננת; תשלח את גרסת האפליקציה",
+    "yes": "כן",
+    "never": "לעולם לא",
+    "dash": "—",
+    "faq-title": "שאלות",
+    "q1": "באילו אפליקציות זה עובד?",
+    "a1": "בכל מקום שבו macOS חושפת את שדה הטקסט: דפדפנים, דואר, עורכים, מסנג׳רים. יש אפליקציות שמסתירות את הטקסט שלהן. באלה שידוע שהקלדה מחדש עובדת בהן, כמו Claude ו-VS Code, המילה מוקלדת מחדש בלי לקרוא את השדה, עם סף ודאות גבוה יותר. בשאר האפליקציות האלה פועל רק מקש הקיצור.",
+    "q2": "ומה אם המודל יטעה?",
+    "a2": "הקשה כפולה על מקש Option השמאלי מבטלת את התיקון. כדי שהמילה לא תתוקן שוב, הוסיפו כלל במילון. מילים קצרות הן עמומות, ולכן הן מתוקנות רק בוודאות גבוהה.",
+    "q3": "צריך אינטרנט?",
+    "a3": "התיקונים מתבצעים על ה-Mac. חיבור לאינטרנט יידרש לעדכונים.",
+    "end-title": "היו הראשונים לדעת כשאפשר יהיה להתקין את GlyphShift.",
+    "built": "בנוי על",
+    "oss": ", פרויקט קוד פתוח (Apache-2.0).",
+    "fork": "עם שינויים מאת",
+    "free": "חינמי ובקוד פתוח:",
+    "tm": "GlyphShift הוא סימן מסחרי של Alex Chernysh",
+    "st-invalid": "בדקו את כתובת האימייל.",
+    "st-sending": "שולחים…",
+    "st-pending": "אם הכתובת עדיין לא ברשימה, בדקו את תיבת הדואר ולחצו על קישור האישור.",
+    "st-fail": "השליחה נכשלה. נסו שוב בעוד דקה.",
+    "confirmed": "האימייל אושר — אתם ברשימת ההמתנה.",
+    "unsubscribed": "הכתובת נמחקה. לא יישלחו עוד מיילים.",
+    "count": "{n} אנשים ברשימת ההמתנה",
+    "title": "GlyphShift — מתקן את פריסת המקלדת בזמן ההקלדה",
+    "features-title": "מה כולל GlyphShift"
+  },
+  "zh-Hans": {
+    "lang-group": "语言",
+    "hero-alt": "紫底白色的 Shift 键",
+    "eyebrow": "即将推出 · 专为 macOS 27 Golden Gate 设计，兼容 macOS 13 及更高版本",
+    "h1": "键盘布局选错了？打完一个词，自动帮你改过来。",
+    "lead": "Mac 上的小型模型会根据你输入的内容判断你想用哪种语言。俄语、英语和希伯来语之间可以自由切换。应用不会通过网络发送你的文字。",
+    "email-label": "电子邮箱",
+    "join": "加入候补名单",
+    "consent": "加入即表示同意接收发布通知。可通过邮件中的链接退订。确认邮件使用英语。",
+    "privacy-link": "隐私政策",
+    "terms-link": "条款",
+    "credit-prefix": "本网站由独立开发者制作",
+    "credit-suffix": "。请多关照。",
+    "demo-app": "任意文本框",
+    "demo-typing": "正在输入…",
+    "demo-fixed": "已更正",
+    "pairs-label": "更正示例",
+    "demo-cap": "一个词打完就会自动重输，无需快捷键，也不会弹出通知。",
+    "how-title": "工作原理",
+    "scr-title": "认识 GlyphShift",
+    "scr-lead": "一个菜单栏图标，一个设置窗口。下图来自开发中的版本。",
+    "scr-overview": "概览：在同一页查看状态、更正方式和辅助功能权限。",
+    "scr-overview-alt": "GlyphShift 设置的概览页，状态为就绪，模式为 Balanced+，已授予辅助功能权限",
+    "scr-general": "通用：自动更正、Balanced+ 模式和更正后的布局切换。默认跳过终端。",
+    "scr-general-alt": "通用选项卡中的更正行为和声音",
+    "scr-adaptation": "自适应：应用会记住容易出错的情况，逐渐变得更谨慎。随时查看记录，一键重置。",
+    "scr-adaptation-alt": "自适应选项卡中的保守学习、计数和重置",
+    "scr-menu": "菜单栏：暂停、快捷控制和最近的更正。",
+    "scr-menu-alt": "macOS 菜单栏中的 GlyphShift 菜单",
+    "s1": "照常打字",
+    "s1d": "获得 macOS 辅助功能权限后，GlyphShift 会根据你的按键得知刚打完的词，并在应用允许时与文本框中的内容核对。无需专用键盘或插件。",
+    "s2": "模型判断语言",
+    "s2d": "应用内的 Core ML 模型会根据字母判断你要用的布局。拿不准时，它会保留原词。",
+    "s3": "用正确布局重新输入",
+    "s3d": "原词会按正确布局重输，系统也会切换到该布局。连按两下左 Option 键就能撤销。",
+    "tag-planned": "开发中",
+    "c1": "安装简单",
+    "c1d": "经过签名、附带安装程序的 macOS 版本。",
+    "c2": "模型内置于应用",
+    "c2d": "模型和词典随应用一起提供，新版本随应用更新发布。",
+    "c3": "三种语言",
+    "c3d": "俄语、英语和希伯来语可相互切换。你可以选择常用语言。",
+    "c4": "邮件支持",
+    "c4d": "由应用的维护者回复。",
+    "priv-title": "哪些数据留在 Mac 上",
+    "priv-lead": "应用只在你的 Mac 上处理你输入的内容。有时它会通过剪贴板拷贝所选文字或粘贴更正后的文字；如果开启了通用剪贴板，macOS 可能会把这些文字传到你的其他 Apple 设备。下表列出应用自身会发送的全部数据。",
+    "th-what": "数据",
+    "th-mac": "在 Mac 上",
+    "th-net": "通过网络发送",
+    "r1": "输入的文字和更正记录",
+    "r2": "模型和词典",
+    "r2n": "仅随应用更新下载",
+    "r3": "设置和历史记录",
+    "r4": "检查更新",
+    "r4n": "计划中；发送应用版本",
+    "yes": "是",
+    "never": "从不",
+    "dash": "—",
+    "faq-title": "常见问题",
+    "q1": "支持哪些应用？",
+    "a1": "只要 macOS 允许读取文本框即可，包括浏览器、邮件、编辑器和聊天应用。有些应用会隐藏自己的文本。其中已知可以重输的应用（如 Claude 和 VS Code），会在不读取文本框的情况下直接重新输入，但要求把握更大。在其他这类应用中，只能使用快捷键。",
+    "q2": "模型改错了怎么办？",
+    "a2": "连按两下左 Option 键就能撤销更正。如果不想让某个词再被更改，请在词典中添加规则。短词容易有歧义，只有把握很大时才会更改。",
+    "q3": "需要联网吗？",
+    "a3": "更正在 Mac 上完成。将来更新时需要联网。",
+    "end-title": "GlyphShift 开放安装时，第一时间收到通知。",
+    "built": "基于",
+    "oss": "，开源项目（Apache-2.0）。",
+    "fork": "改动来自",
+    "free": "免费开源：",
+    "tm": "GlyphShift 是 Alex Chernysh 的商标",
+    "st-invalid": "请检查邮箱地址。",
+    "st-sending": "正在发送…",
+    "st-pending": "如果这个邮箱还不在名单中，请打开收件箱，点击邮件中的确认链接。",
+    "st-fail": "发送失败，请稍后再试。",
+    "confirmed": "邮箱已确认，你已加入候补名单。",
+    "unsubscribed": "邮箱已移除，将不再收到邮件。",
+    "count": "已有 {n} 人加入候补名单",
+    "title": "GlyphShift — 打字时自动更正键盘布局",
+    "features-title": "GlyphShift 包含哪些功能"
+  },
+  "hi": {
+    "lang-group": "भाषा",
+    "hero-alt": "बैंगनी पृष्ठभूमि पर सफ़ेद Shift कुंजी",
+    "eyebrow": "जल्द आ रहा है · macOS 27 Golden Gate के लिए बना है। macOS 13 और बाद के संस्करणों पर चलेगा।",
+    "h1": "गलत कीबोर्ड लेआउट में शब्द लिखा? उसे सही लेआउट में दोबारा टाइप होते देखें।",
+    "lead": "आपके Mac पर एक छोटा मॉडल टाइप किए गए शब्द से समझता है कि आप किस भाषा में लिखना चाहते थे। रूसी, अंग्रेज़ी और हिब्रू के बीच किसी भी दिशा में बदलें। ऐप आपका लिखा नेटवर्क पर नहीं भेजता।",
+    "email-label": "ईमेल पता",
+    "join": "प्रतीक्षा सूची में जुड़ें",
+    "consent": "जुड़ने पर आप लॉन्च की ख़बरें पाने के लिए सहमत होते हैं। ईमेल के लिंक से सदस्यता छोड़ सकते हैं। पुष्टि का ईमेल अंग्रेज़ी में आएगा।",
+    "privacy-link": "निजता नीति",
+    "terms-link": "शर्तें",
+    "credit-prefix": "यह साइट एक व्यक्ति ने बनाई है",
+    "credit-suffix": "। कृपया विनम्र रहें।",
+    "demo-app": "कोई भी टेक्स्ट फ़ील्ड",
+    "demo-typing": "टाइप हो रहा है…",
+    "demo-fixed": "सुधार दिया गया",
+    "pairs-label": "सुधार के उदाहरण",
+    "demo-cap": "शब्द पूरा होते ही सही लेआउट में फिर टाइप हो जाता है। कोई शॉर्टकट या सूचना नहीं।",
+    "how-title": "यह कैसे काम करता है",
+    "scr-title": "देखें GlyphShift कैसा दिखता है",
+    "scr-lead": "मेनू बार में एक आइकन और सेटिंग की एक विंडो। ये विकास के दौरान के स्क्रीनशॉट हैं।",
+    "scr-overview": "ओवरव्यू में स्थिति, सुधार का तरीका और सुलभता की अनुमति एक साथ देखें।",
+    "scr-overview-alt": "GlyphShift का ओवरव्यू टैब। स्थिति तैयार, मोड Balanced+ और सुलभता की अनुमति मिली हुई है।",
+    "scr-general": "सामान्य सेटिंग में अपने आप सुधार, Balanced+ और सुधार के बाद लेआउट बदलना चुनें। डिफ़ॉल्ट रूप से टर्मिनल में सुधार बंद रहता है।",
+    "scr-general-alt": "सामान्य टैब में सुधार और ध्वनि की सेटिंग",
+    "scr-adaptation": "ऐप उन स्थितियों को याद रखता है जिनमें ग़लती हो सकती है और ज़्यादा सावधानी बरतता है। आप स्थिति देख सकते हैं और एक क्लिक में रीसेट कर सकते हैं।",
+    "scr-adaptation-alt": "अनुकूलन टैब में सावधानी से सीखने की सेटिंग, आँकड़े और रीसेट",
+    "scr-menu": "मेनू बार से रोकें, तुरंत सेटिंग बदलें और हाल के सुधार देखें।",
+    "scr-menu-alt": "macOS के मेनू बार में GlyphShift का मेनू",
+    "s1": "हमेशा की तरह टाइप करें",
+    "s1d": "macOS की सुलभता अनुमति मिलने पर GlyphShift आपकी दबाई हुई कुंजियों से जानता है कि आपने कौन सा शब्द लिखा, और जहाँ ऐप अनुमति दे वहाँ उसे टेक्स्ट फ़ील्ड से मिलाता है। अलग कीबोर्ड या प्लगइन की ज़रूरत नहीं।",
+    "s2": "मॉडल भाषा पहचानता है",
+    "s2d": "ऐप का Core ML मॉडल अक्षरों से सही लेआउट पहचानता है। संदेह होने पर शब्द जैसा है वैसा ही रहता है।",
+    "s3": "शब्द फिर टाइप होता है",
+    "s3d": "शब्द सही लेआउट में आता है और सिस्टम का लेआउट भी बदल जाता है। बाईं Option कुंजी दो बार दबाकर बदलाव वापस लें।",
+    "tag-planned": "काम जारी है",
+    "c1": "आसान इंस्टॉलेशन",
+    "c1d": "इंस्टॉलर के साथ डिजिटल हस्ताक्षर वाला macOS ऐप।",
+    "c2": "मॉडल ऐप के अंदर है",
+    "c2d": "मॉडल और शब्दकोश ऐप के साथ आते हैं। नए संस्करण ऐप के अपडेट के साथ मिलते हैं।",
+    "c3": "तीन भाषाएँ",
+    "c3d": "रूसी, अंग्रेज़ी और हिब्रू के बीच किसी भी दिशा में बदलें। काम की भाषाएँ आप चुनते हैं।",
+    "c4": "ईमेल पर मदद",
+    "c4d": "जवाब ऐप की देखरेख करने वाले देते हैं।",
+    "priv-title": "आपके Mac पर क्या रहता है",
+    "priv-lead": "ऐप आपके लिखे टेक्स्ट को सिर्फ़ आपके Mac पर प्रोसेस करता है। कभी-कभी वह क्लिपबोर्ड के ज़रिए चुना हुआ टेक्स्ट कॉपी करता है या सुधार पेस्ट करता है, और यूनिवर्सल क्लिपबोर्ड चालू हो तो macOS वह टेक्स्ट आपके दूसरे Apple डिवाइस पर भेज सकता है। ऐप ख़ुद जो भी डेटा भेजता है उसकी पूरी सूची नीचे है।",
+    "th-what": "डेटा",
+    "th-mac": "Mac पर",
+    "th-net": "नेटवर्क पर भेजा जाता है",
+    "r1": "लिखा हुआ टेक्स्ट और सुधार",
+    "r2": "मॉडल और शब्दकोश",
+    "r2n": "केवल ऐप के अपडेट के साथ",
+    "r3": "सेटिंग और इतिहास",
+    "r4": "अपडेट की जाँच",
+    "r4n": "योजना में है; ऐप का संस्करण भेजेगी",
+    "yes": "हाँ",
+    "never": "कभी नहीं",
+    "dash": "—",
+    "faq-title": "सवाल",
+    "q1": "यह किन ऐप में काम करता है?",
+    "a1": "जहाँ macOS टेक्स्ट फ़ील्ड पढ़ने देता है, जैसे ब्राउज़र, मेल, एडिटर और चैट। कुछ ऐप अपना टेक्स्ट छिपाते हैं। उनमें से जिनमें दोबारा टाइप करना काम करता है, जैसे Claude और VS Code, वहाँ फ़ील्ड पढ़े बिना शब्द फिर टाइप होता है, वह भी अधिक भरोसा होने पर ही। ऐसे बाकी ऐप में सिर्फ़ शॉर्टकट काम करता है।",
+    "q2": "अगर मॉडल ग़लती करे तो?",
+    "a2": "बाईं Option कुंजी दो बार दबाकर सुधार वापस लें। किसी शब्द को आगे न बदलने के लिए शब्दकोश में नियम जोड़ें। छोटे शब्द अस्पष्ट हो सकते हैं, इसलिए वे बहुत भरोसा होने पर ही बदले जाते हैं।",
+    "q3": "क्या इंटरनेट चाहिए?",
+    "a3": "सुधार Mac पर ही होते हैं। अपडेट के लिए इंटरनेट की ज़रूरत होगी।",
+    "end-title": "GlyphShift इंस्टॉल करने के लिए उपलब्ध होते ही ख़बर पाएँ।",
+    "built": "इसका आधार है",
+    "oss": ", एक खुला प्रोजेक्ट (Apache-2.0)।",
+    "fork": "इनके बदलावों के साथ:",
+    "free": "मुफ़्त और ओपन सोर्स:",
+    "tm": "GlyphShift, Alex Chernysh का ट्रेडमार्क है",
+    "st-invalid": "ईमेल पता जाँचें।",
+    "st-sending": "भेज रहे हैं…",
+    "st-pending": "अगर यह पता पहले से सूची में नहीं है, तो इनबॉक्स खोलकर पुष्टि के लिंक पर क्लिक करें।",
+    "st-fail": "भेज नहीं पाए। एक मिनट बाद फिर कोशिश करें।",
+    "confirmed": "ईमेल की पुष्टि हो गई। आप प्रतीक्षा सूची में हैं।",
+    "unsubscribed": "पता हटा दिया गया है। अब ईमेल नहीं आएँगे।",
+    "count": "प्रतीक्षा सूची में {n} लोग",
+    "title": "GlyphShift — टाइप करते समय कीबोर्ड लेआउट अपने आप सुधारें",
+    "features-title": "आपको क्या मिलेगा"
+  }
+};
+
+let currentLang = "ru";
+function t(key) { return translations[currentLang][key] || translations.en[key] || ""; }
+
+function applyLang(lang) {
+  currentLang = Object.hasOwn(translations, lang) ? lang : "en";
+  const root = document.documentElement;
+  root.lang = currentLang;
+  if (currentLang === "he") root.dir = "rtl"; else root.removeAttribute("dir");
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const value = translations[currentLang][el.dataset.key];
+    if (value === undefined) return;
+    if (el.dataset.attr) el.setAttribute(el.dataset.attr, value); else el.textContent = value;
+  });
+  document.title = t("title");
+
+  renderCount();
+  restartDemo();
+}
+
+
+/* ---- waitlist form ---- */
+const form = document.getElementById("waitlist-form");
+const emailEl = document.getElementById("email");
+const submitEl = document.getElementById("submit");
+const statusEl = document.getElementById("status");
+function showStatus(kind, key) { statusEl.dataset.kind = kind; statusEl.textContent = t(key); }
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = emailEl.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    emailEl.setAttribute("aria-invalid", "true"); showStatus("error", "st-invalid"); emailEl.focus(); return;
+  }
+  emailEl.removeAttribute("aria-invalid");
+  submitEl.setAttribute("aria-busy", "true"); showStatus("info", "st-sending");
+  try {
+    const r = await fetch("/api/subscribe", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, lang: currentLang, website: document.getElementById("website").value })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) { showStatus("ok", "st-pending"); form.reset(); }
+    else if (r.status === 400) { emailEl.setAttribute("aria-invalid", "true"); showStatus("error", "st-invalid"); }
+    else showStatus("error", "st-fail");
+  } catch (err) { showStatus("error", "st-fail"); }
+  submitEl.removeAttribute("aria-busy");
+});
+
+/* ---- banners from ?confirmed=1 / ?unsubscribed=1 ---- */
+const params = new URLSearchParams(location.search);
+const bannerKey = params.has("confirmed") ? "confirmed" : params.has("unsubscribed") ? "unsubscribed" : null;
+const bannerEl = document.getElementById("banner");
+if (bannerKey) { bannerEl.dataset.key = bannerKey; bannerEl.hidden = false; }
+
+/* ---- counter: shown from 10 confirmed signups ---- */
+let waitlistCount = null;
+function renderCount() {
+  const el = document.getElementById("counter");
+  if (waitlistCount === null || waitlistCount < 10) { el.hidden = true; return; }
+  el.textContent = t("count").replace("{n}", waitlistCount.toLocaleString(currentLang)); el.hidden = false;
+}
+fetch("/api/count").then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.count === "number") { waitlistCount = d.count; renderCount(); } }).catch(() => {});
+
+/* ---- live demo: types the wrong-layout word, then retypes it ---- */
+const DEMOS = {
+  ru: [["ghbdtn", "привет", "EN", "RU"], ["руддщ", "hello", "RU", "EN"], ["akuo", "שלום", "EN", "HE"]],
+  en: [["руддщ", "hello", "RU", "EN"], ["ghbdtn", "привет", "EN", "RU"], ["akuo", "שלום", "EN", "HE"]],
+  he: [["akuo", "שלום", "EN", "HE"], ["ghbdtn", "привет", "EN", "RU"], ["руддщ", "hello", "RU", "EN"]]
+};
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const demoText = document.getElementById("demo-text");
+const demoLine = document.getElementById("demo-line");
+const demoLayout = document.getElementById("demo-layout");
+const demoNote = document.getElementById("demo-note");
+let demoTimers = [];
+function later(fn, ms) { demoTimers.push(setTimeout(fn, ms)); }
+function restartDemo() {
+  demoTimers.forEach(clearTimeout); demoTimers = [];
+  const list = DEMOS[currentLang] || DEMOS.en;
+  if (reduceMotion) {
+    const [wrong, right, from, to] = list[0];
+    demoLine.classList.add("fixed"); demoText.textContent = wrong + (currentLang === "he" ? " ← " : " → ") + right; demoLayout.textContent = from + "→" + to;
+    demoNote.textContent = t("demo-fixed"); return;
+  }
+  let i = 0;
+  const run = () => {
+    const [wrong, right, from, to] = list[i % list.length];
+    demoLine.classList.remove("fixed"); demoText.textContent = ""; demoLayout.textContent = from; demoNote.textContent = t("demo-typing");
+    demoLine.dir = /[֐-׿]/.test(wrong) ? "rtl" : "ltr";
+    let k = 0;
+    const tick = () => {
+      if (k < wrong.length) { demoText.textContent = wrong.slice(0, ++k); later(tick, 90); return; }
+      later(() => {
+        demoLine.classList.add("fixed"); demoLine.dir = /[֐-׿]/.test(right) ? "rtl" : "ltr";
+        demoText.textContent = right; demoLayout.textContent = to; demoNote.textContent = t("demo-fixed");
+        later(() => { i++; run(); }, 1700);
+      }, 650);
+    };
+    later(tick, 400);
+  };
+  run();
+}
+// Paused while the tab is hidden, restarted on return.
+document.addEventListener("visibilitychange", () => { if (document.hidden) { demoTimers.forEach(clearTimeout); demoTimers = []; } else restartDemo(); });
+
+// The chosen URL is shareable and always wins over older preferences.
+applyLang(document.documentElement.lang);
+
+(function () {
+  const audio = document.getElementById("patefona-audio");
+  const toggle = document.getElementById("patefona-toggle");
+  const mounts = document.querySelectorAll("[data-patefona-mount]");
+  const streams = { valve: "https://patefona.com/radio-world-warm.mp3", clean: "https://patefona.com/radio-world.mp3" };
+  let playing = false, mount = "valve", playSeq = 0;
+  const playSvg = '<svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
+  const pauseSvg = '<svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>';
+  function syncUi() {
+    toggle.setAttribute("aria-pressed", String(playing));
+    toggle.innerHTML = playing ? "[ " + pauseSvg + " Pause · Patefona ]" : "[ " + playSvg + " Patefona · " + (mount === "valve" ? "1926 Valve" : "Clean") + " ]";
+    mounts.forEach(b => {
+      const active = b.dataset.patefonaMount === mount;
+      b.setAttribute("aria-pressed", String(active));
+      b.style.textDecoration = active ? "underline" : "none";
+    });
+  }
+  function startStream() {
+    const seq = ++playSeq;
+    audio.src = streams[mount] + "?t=" + Date.now();
+    audio.play().then(() => {
+      if (seq !== playSeq) return;
+      playing = true;
+      syncUi();
+    }).catch(() => {
+      if (seq !== playSeq) return;
+      playing = false;
+      syncUi();
+    });
+  }
+  audio.addEventListener("pause", () => { if (playing && audio.paused) { playing = false; syncUi(); } });
+  audio.addEventListener("ended", () => { playing = false; syncUi(); });
+  audio.addEventListener("error", () => { playing = false; syncUi(); });
+  toggle.addEventListener("click", () => {
+    if (playing) { ++playSeq; playing = false; audio.pause(); audio.removeAttribute("src"); audio.load(); syncUi(); }
+    else { startStream(); }
+  });
+  mounts.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.patefonaMount === mount) return;
+    mount = b.dataset.patefonaMount;
+    syncUi();
+    if (playing) startStream();
+  }));
+})();
+</script>
+</body>
+</html>
